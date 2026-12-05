@@ -9,6 +9,15 @@ use Slim\App;
 $mesaController = new MesaController();
 $reservaController = new ReservaController();
 
+$app->get('/health', function ($request, $response) {
+    $response->getBody()->write(json_encode([
+        'success' => true,
+        'service' => 'ms-reservas',
+        'status' => 'online',
+    ], JSON_UNESCAPED_UNICODE));
+    return $response->withHeader('Content-Type', 'application/json');
+});
+
 $app->group('', function ($group) use ($mesaController, $reservaController) {
     $group->get('/mesas', [$mesaController, 'index']);
     $group->post('/mesas', [$mesaController, 'store']);
